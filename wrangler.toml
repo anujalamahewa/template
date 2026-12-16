@@ -1,0 +1,7 @@
+# Cloudflare Pages project. The site is static (out/, from npm run build);
+# this file lets `wrangler pages dev` serve it locally for the smoke and e2e
+# tests (with public/_headers applied), and CI's `wrangler pages deploy out`
+# reads it.
+name = "template"
+pages_build_output_dir = "out"
+compatibility_date = "2026-12-01"

@@ -1,0 +1,45 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git push)",
+      "Bash(git push *)",
+      "PowerShell(git add *)",
+      "PowerShell(git commit *)",
+      "PowerShell(git push)",
+      "PowerShell(git push *)"
+    ],
+    "deny": [
+      "Bash(npx wrangler pages deploy *)",
+      "Bash(wrangler pages deploy *)",
+      "PowerShell(npx wrangler pages deploy *)",
+      "PowerShell(wrangler pages deploy *)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "bash",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/check-crew.mjs\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "enabledPlugins": {
+    "crew@crew-marketplace": true
+  },
+  "extraKnownMarketplaces": {
+    "crew-marketplace": {
+      "source": {
+        "source": "github",
+        "repo": "anujalamahewa/crew"
+      }
+    }
+  }
+}

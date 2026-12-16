@@ -1,0 +1,9 @@
+// knip: files, exports, types and dependencies nothing references.
+// Next.js pages and layouts are found by knip's Next plugin.
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": ["e2e/**/*.spec.mts", "scripts/preview/shot.mjs"],
+  "project": ["src/**/*.{ts,tsx}", "e2e/**/*.{ts,mts}", "scripts/**/*.mjs"],
+  "ignoreDependencies": ["bootstrap"],
+  "ignoreExportsUsedInFile": true,
+}

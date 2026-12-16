@@ -1,0 +1,130 @@
+// Theme: Bootstrap built from Sass with our variables. Values are listed in
+// .claude/theme.md; change both together.
+// Light/dark is set by data-bs-theme on <html> (layout.tsx), following the
+// system setting.
+// crew's shared values and rules (src/styles/_crew-*.scss, copied unchanged
+// from the crew plugin's templates) give the type scale, corners, cards,
+// shadows, soft buttons and press feedback; this file sets what's ours.
+
+// A calm blue. White text on it is 5.4:1, and it is 3.5:1 against the
+// dark page, so it stays a fill there too.
+$primary: #0b6db7;
+$primary-bg-subtle: #e8f4fc;
+$primary-border-subtle: #c9e5f7;
+$primary-text-emphasis: #08558f;
+$primary-bg-subtle-dark: #0c2b42;
+$primary-border-subtle-dark: #1a4a6b;
+$primary-text-emphasis-dark: #a6d8f6;
+
+$secondary: #5b6b7b;
+
+// Links are tuned for text in both modes.
+$link-color: #0a6cb4;
+$link-hover-color: #084f85;
+$link-color-dark: #82c7f0;
+$link-hover-color-dark: #a8d9f5;
+$link-decoration: none;
+$link-hover-decoration: underline;
+
+// Light mode: body-bg is the surface (cards, navbar, inputs); tertiary-bg is
+// the page.
+$body-bg: #ffffff;
+$body-tertiary-bg: #f5f9fc;
+$body-secondary-bg: #eef4f9;
+$body-color: #16202c;
+$body-emphasis-color: #0a1d33;
+$body-secondary-color: #4f6172;
+$headings-color: #0a1d33;
+$border-color: #dbe5ef;
+
+// Dark mode
+$body-bg-dark: #121c28;
+$body-tertiary-bg-dark: #0b131c;
+$body-secondary-bg-dark: #1a2635;
+$body-color-dark: #e8eef5;
+$body-emphasis-color-dark: #f4f8fc;
+$body-secondary-color-dark: #a2b2c1;
+$headings-color-dark: #f4f8fc;
+$border-color-dark: #263547;
+
+// Poppins everywhere (layout.tsx loads 400, 600 and 700), from crew's
+// type scale.
+@import "../styles/crew-variables";
+@import "../../node_modules/bootstrap/scss/bootstrap";
+@import "../styles/crew-rules";
+
+// Dark mode: the brand blue is too dark to read as plain text on the dark
+// page, so links use the lighter $link-color-dark. Fills (buttons) keep the
+// brand blue: white text on it is 5.4:1, and it stands 3.5:1 off the page.
+$primary-dark: #0b6db7;
+
+[data-bs-theme="dark"] {
+  --bs-primary: #{$primary-dark};
+  --bs-primary-rgb: #{to-rgb($primary-dark)};
+
+  .btn-primary {
+    @include button-variant($primary-dark, $primary-dark);
+  }
+
+  .pagination {
+    --bs-pagination-active-bg: #{$primary-dark};
+    --bs-pagination-active-border-color: #{$primary-dark};
+  }
+
+  .progress,
+  .progress-stacked {
+    --bs-progress-bar-bg: #{$primary-dark};
+  }
+
+  .form-check-input:checked,
+  .form-check-input[type="checkbox"]:indeterminate {
+    background-color: $primary-dark;
+    border-color: $primary-dark;
+  }
+}
+
+html {
+  // Keeps anchor jumps and the skip link clear of the sticky header.
+  scroll-padding-top: calc(4.5rem + env(safe-area-inset-top));
+}
+
+// Reveals are scroll-triggered; for reduced motion show every one at once.
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1 !important; // check-repo: allow -- must beat Motion inline styles
+    transform: none !important; // check-repo: allow -- must beat Motion inline styles
+  }
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// Exactly one <h1> per page, with the shared title-lg token.
+h1,
+.h1,
+h2,
+.h2,
+h3,
+.h3 {
+  letter-spacing: -0.01em;
+}
+
+img {
+  max-width: 100%;
+}
+
+// The skip link (layout.tsx): hidden until focused, then a button over the
+// navbar's corner.
+.skip-link:focus {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 1090;
+}
+
+::selection {
+  background-color: var(--bs-primary);
+  color: var(--bs-white);
+}
