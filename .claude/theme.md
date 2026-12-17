@@ -4,10 +4,10 @@ This project's part of the `crew:bootstrap` skill (from the [crew](https://githu
 
 ## Setup
 
-- `layout.tsx` renders the sticky `<SiteHeader />`, then `<main id="content" className="flex-grow-1">` (each page and section brings its own `.container`), then `<SiteFooter />`, then `<Snow groundId="site-footer" />`.
+- `layout.tsx` renders `<SiteHeader />`, then `<main id="content" className="flex-grow-1">` (each page and section brings its own `.container`), then `<SiteFooter />`, then `<Snow groundId="site-footer" />`.
 - Poppins 400/600/700 is self-hosted by `next/font` in `layout.tsx`; `globals.scss` names `"Poppins"` as the only font.
 - `data-bs-theme` follows the system setting, set before first paint by an inline script in `layout.tsx`. There is no theme toggle.
-- `viewport-fit=cover`; the shared `.container` rule keeps gutters clear of the notch through `env(safe-area-inset-*)`, the header pads its top for the status bar, and `html` adds scroll padding so anchors clear the sticky header.
+- `viewport-fit=cover`; the shared `.container` rule keeps gutters clear of the notch through `env(safe-area-inset-*)`, and the footer clears the home bar.
 - `npm run lint:repo` (`scripts/repo/check-repo.mjs`) fails on a raw font size and on a form field under 16px.
 
 ## Typography
@@ -34,7 +34,7 @@ Hover, active and focus colours are derived from these by Bootstrap. Status colo
 
 ## Layout
 
-- Shared 1200px container, 12-column Bootstrap grid for page rows; content inside a section is usually a single `.container`.
+- The shared `.container` (its width is crew's, `_crew-rules.scss`), 12-column Bootstrap grid for page rows; content inside a section is usually a single `.container`.
 - The header is the site name plus the links in `site.nav` on every screen size, with no phone menu; the footer has the copyright and the designer credit.
 - The footer sits at the bottom of short pages (`body` is a flex column, `main` grows) and is the ground the December snow settles on. Its bottom padding is `max(2rem, env(safe-area-inset-bottom))`, enough for the pile without a gap on phones.
 
@@ -42,7 +42,7 @@ Hover, active and focus colours are derived from these by Bootstrap. Status colo
 
 Shared components in `src/components/` to reuse before writing markup (rule 2):
 
-- `<SiteHeader>`: the sticky navbar, the site name, the active-page link with an animated underline, and the page's scroll-progress line at its bottom edge.
+- `<SiteHeader>`: the plain navbar every site has (crew's bootstrap skill), with the name and the active-page link with an animated underline.
 - `<SiteFooter>`: the copyright and the credit link; `id="site-footer"` is the snow ground.
 - `<Snow>`: crew's shared December snow (copied unchanged from the plugin's templates). The canvas is fixed over the page, off for reduced motion, and piles on the footer.
 - No icons yet: add inline SVGs with `currentColor` in `src/components/icons/icons.tsx` the first time a page needs one.
@@ -50,7 +50,6 @@ Shared components in `src/components/` to reuse before writing markup (rule 2):
 ## Motion
 
 - `src/components/motion/motion.tsx` exports `MotionProvider` (`LazyMotion` strict + reduced motion) and `<Reveal>` (fade, rise and slightly grow when it enters the viewport; `delay` staggers a list). Use `m.*`, never `motion.*`.
-- The header's bottom line fills with page scroll progress (`useScroll` + `useSpring`).
 - All motion switches off or shows its finished state for reduced motion; revealed content is shown at once.
 - `<Snow>` animates on its own canvas and turns itself off for reduced motion.
 - No View Transitions are set up.
@@ -61,4 +60,4 @@ Rule breaks that are on purpose, so reviews don't report them:
 
 - `viewport.themeColor` in `layout.tsx` (rule 5: no CSS variables there).
 - `src/app/og.jpg/route.tsx` uses literal colours and pixel font sizes because it draws an image, not CSS (marked with `check-repo: raw font sizes allowed`).
-- The snow canvas sits at `z-index: 1020`, above the page and under the sticky header (1030), and lets taps through.
+- The snow canvas sits at `z-index: 1020`, above the page, and lets taps through.

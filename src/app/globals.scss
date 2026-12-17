@@ -83,11 +83,6 @@ $primary-dark: #0b6db7;
   }
 }
 
-html {
-  // Keeps anchor jumps and the skip link clear of the sticky header.
-  scroll-padding-top: calc(4.5rem + env(safe-area-inset-top));
-}
-
 // Reveals are scroll-triggered; for reduced motion show every one at once.
 @media (prefers-reduced-motion: reduce) {
   [data-reveal] {

@@ -57,7 +57,7 @@ export const viewport: Viewport = {
   colorScheme: "light dark",
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#ffffff" }, // check-repo: allow -- themeColor meta needs literal colours
-    { media: "(prefers-color-scheme: dark)", color: "#0b131c" }, // check-repo: allow -- themeColor meta needs literal colours
+    { media: "(prefers-color-scheme: dark)", color: "#121c28" }, // check-repo: allow -- themeColor meta needs literal colours
   ],
 };
 

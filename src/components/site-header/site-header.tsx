@@ -1,11 +1,11 @@
 "use client";
 
-// The site header: the site name, the page links and the scroll-progress line,
-// in a sticky navbar. The active link is marked with aria-current.
+// The site header: the name, then the page links, in a plain navbar, the same
+// on every site (crew's bootstrap skill). The active link is marked with
+// aria-current.
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { m, useReducedMotion, useScroll, useSpring } from "motion/react";
 import { site } from "@/lib/site";
 import styles from "./site-header.module.css";
 
@@ -16,18 +16,11 @@ function isCurrentPage(pathname: string, href: string) {
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll();
-  const progress = useSpring(scrollYProgress, {
-    stiffness: 120,
-    damping: 24,
-    restDelta: 0.001,
-  });
 
   return (
-    <nav className={styles.nav} aria-label="Site">
-      <div className={`container ${styles.navInner}`}>
-        <Link href="/" className={styles.brand}>
+    <nav className="navbar bg-body border-bottom py-2" aria-label="Site">
+      <div className="container">
+        <Link href="/" className="navbar-brand fw-bold">
           {site.name}
         </Link>
 
@@ -47,11 +40,6 @@ export function SiteHeader() {
           })}
         </div>
       </div>
-      <m.span
-        className={styles.progress}
-        style={{ scaleX: reduce ? scrollYProgress : progress }}
-        aria-hidden="true"
-      />
     </nav>
   );
 }
